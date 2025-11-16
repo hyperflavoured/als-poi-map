@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>POI Map</title>
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  />
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: Arial, sans-serif;
+    }
+    #map {
+      height: 100vh;
+      width: 100vw;
+    }
+    .custom-icon {
+      border-radius: 50%;
+    }
+  </style>
+</head>
+<body class="map-wrapper">
+  <div class="sidebar">
+    <h2>POI List</h2>
+    <div class="filters">
+      <button onclick="filterCategory('all')">All</button>
+      <button onclick="filterCategory('fuel')">Fuel</button>
+      <button onclick="filterCategory('garage')">Garage</button>
+      <button onclick="filterCategory('factory')">Factory</button>
+    </div>
+    <ul>
+      <li onclick="zoomTo('p1')">⛽ Purbachal Fuel Pump</li>
+      <li onclick="zoomTo('p2')">🔧 Garage</li>
+      <li onclick="zoomTo('p3')">🏭 Mutual Apparels</li>
+      <li onclick="zoomTo('p4')">🏭 Agami Apparels</li>
+      <li onclick="zoomTo('p5')">🏭 Dekko Designs</li>
+      <li onclick="zoomTo('p6')">🏭 Dekko Readywares</li>
+      <li onclick="zoomTo('p7')">🏭 Dekko Garments</li>
+      <li onclick="zoomTo('p8')">🏭 Agami Fashions</li>
+    </ul>
+  </div>
+  <div id="map"></div>
+
+  <script>
+    const poi = {
+      p1: {name: "Purbachal Fuel Pump", coords: [23.706425, 90.443327]},
+      p2: {name: "Garage", coords: [23.728217, 90.486658]},
+      p3: {name: "Mutual Apparels", coords: [23.883542, 90.317050]},
+      p4: {name: "Agami Apparels", coords: [23.918353, 90.287568]},
+      p5: {name: "Dekko Designs", coords: [23.927263, 90.304298]},
+      p6: {name: "Dekko Readywares", coords: [23.819917, 90.362852]},
+      p7: {name: "Dekko Garments", coords: [24.252533, 90.389547]},
+      p8: {name: "Agami Fashions", coords: [24.037993, 90.253388]}
+    };
+
+    const map = L.map('map').setView([23.80, 90.41], 11);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+
+    const markers = {};
+
+    const icons = {
+      fuel: L.icon({iconUrl: "assets/fuel.png", iconSize: [32,32]}),
+      garage: L.icon({iconUrl: "assets/garage.png", iconSize: [32,32]}),
+      factory: L.icon({iconUrl: "assets/factory.png", iconSize: [32,32]})
+    };
+
+    function markerType(id) {
+      if (id === 'p1') return icons.fuel;
+      if (id === 'p2') return icons.garage;
+      return icons.factory;
+    }
+
+    for (let id in poi) {
+      const m = L.marker(poi[id].coords, {icon: markerType(id)}).addTo(map);
+      m.bindPopup(`<b>${poi[id].name}</b><br><a target='_blank' href='https://www.google.com/maps/search/?api=1&query=${poi[id].coords[0]},${poi[id].coords[1]}'>Navigate</a>`);
+      markers[id] = m;
+    }
+
+    function filterCategory(cat) {
+      for (let id in poi) {
+        const type = (id === 'p1') ? 'fuel' : (id === 'p2') ? 'garage' : 'factory';
+        if (cat === 'all' || cat === type) {
+          map.addLayer(markers[id]);
+        } else {
+          map.removeLayer(markers[id]);
+        }
+      }
+    }
+
+    function zoomTo(id) {
+      map.setView(poi[id].coords, 16);
+      markers[id].openPopup();
+    }
+  </script>
+</body>
+</html>
