@@ -1,37 +1,113 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <kml xmlns="http://www.opengis.net/kml/2.2">
 <Document>
-    <name>Custom POI Layer</name>
+  <name>Custom POI Layer</name>
 
-    <Style id="fuel">
-        <IconStyle>
-            <scale>1.2</scale>
-            <Icon><href>https://hyperflavoured.github.io/als-poi-map/icons/fuel.png</href></Icon>
-        </IconStyle>
-    </Style>
+  <!-- Green Style -->
+  <Style id="green">
+    <IconStyle>
+      <color>ff00ff00</color>
+      <scale>1.2</scale>
+    </IconStyle>
+    <LabelStyle>
+      <scale>0.9</scale>
+    </LabelStyle>
+  </Style>
 
-    <Style id="garage">
-        <IconStyle>
-            <scale>1.2</scale>
-            <Icon><href>icons/garage.png</href></Icon>
-        </IconStyle>
-    </Style>
+  <!-- Lilac Style -->
+  <Style id="lilac">
+    <IconStyle>
+      <color>ffb36ad9</color>
+      <scale>1.2</scale>
+    </IconStyle>
+    <LabelStyle>
+      <scale>0.9</scale>
+    </LabelStyle>
+  </Style>
 
-    <Style id="factory">
-        <IconStyle>
-            <scale>1.2</scale>
-            <Icon><href>icons/factory.png</href></Icon>
-        </IconStyle>
-    </Style>
+  <!-- Default Style -->
+  <Style id="default">
+    <IconStyle>
+      <scale>1.1</scale>
+    </IconStyle>
+    <LabelStyle>
+      <scale>0.9</scale>
+    </LabelStyle>
+  </Style>
 
-    <Placemark><name>Purbachal Fuel Pump</name><styleUrl>#fuel</styleUrl><Point><coordinates>90.443327,23.706425,0</coordinates></Point></Placemark>
-    <Placemark><name>Garage</name><styleUrl>#garage</styleUrl><Point><coordinates>90.486658,23.728217,0</coordinates></Point></Placemark>
-    <Placemark><name>Mutual Apparels</name><styleUrl>#factory</styleUrl><Point><coordinates>90.317050,23.883542,0</coordinates></Point></Placemark>
-    <Placemark><name>Agami Apparels</name><styleUrl>#factory</styleUrl><Point><coordinates>90.287568,23.918353,0</coordinates></Point></Placemark>
-    <Placemark><name>Dekko Designs</name><styleUrl>#factory</styleUrl><Point><coordinates>90.304298,23.927263,0</coordinates></Point></Placemark>
-    <Placemark><name>Dekko Readywares</name><styleUrl>#factory</styleUrl><Point><coordinates>90.362852,23.819917,0</coordinates></Point></Placemark>
-    <Placemark><name>Dekko Garments</name><styleUrl>#factory</styleUrl><Point><coordinates>90.389547,24.252533,0</coordinates></Point></Placemark>
-    <Placemark><name>Agami Fashions</name><styleUrl>#factory</styleUrl><Point><coordinates>90.253388,24.037993,0</coordinates></Point></Placemark>
+  <!-- POIs -->
+
+  <Placemark>
+    <name>Purbachal Fuel Pump</name>
+    <styleUrl>#default</styleUrl>
+    <Point>
+      <coordinates>90.443327,23.706425,0</coordinates>
+    </Point>
+  </Placemark>
+
+  <Placemark>
+    <name>Garage</name>
+    <styleUrl>#default</styleUrl>
+    <Point>
+      <coordinates>90.486658,23.728217,0</coordinates>
+    </Point>
+  </Placemark>
+
+  <Placemark>
+    <name>Mutual Apparels</name>
+    <styleUrl>#green</styleUrl>
+    <Point>
+      <coordinates>90.317050,23.883542,0</coordinates>
+    </Point>
+  </Placemark>
+
+  <Placemark>
+    <name>Agami Apparels</name>
+    <styleUrl>#green</styleUrl>
+    <Point>
+      <coordinates>90.287568,23.918353,0</coordinates>
+    </Point>
+  </Placemark>
+
+  <Placemark>
+    <name>Dekko Designs</name>
+    <styleUrl>#green</styleUrl>
+    <Point>
+      <coordinates>90.304298,23.927263,0</coordinates>
+    </Point>
+  </Placemark>
+
+  <Placemark>
+    <name>Dekko Readywares</name>
+    <styleUrl>#lilac</styleUrl>
+    <Point>
+      <coordinates>90.362852,23.819917,0</coordinates>
+    </Point>
+  </Placemark>
+
+  <Placemark>
+    <name>Dekko Garments</name>
+    <styleUrl>#lilac</styleUrl>
+    <Point>
+      <coordinates>90.389547,24.252533,0</coordinates>
+    </Point>
+  </Placemark>
+
+  <Placemark>
+    <name>Agami Fashions</name>
+    <styleUrl>#lilac</styleUrl>
+    <Point>
+      <coordinates>90.253388,24.037993,0</coordinates>
+    </Point>
+  </Placemark>
+
+  <Placemark>
+    <name>Globus Garments</name>
+    <styleUrl>#lilac</styleUrl>
+    <Point>
+      <coordinates>90.294187,24.023938,0</coordinates>
+    </Point>
+  </Placemark>
 
 </Document>
 </kml>
