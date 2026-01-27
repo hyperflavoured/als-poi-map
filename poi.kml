@@ -6,7 +6,7 @@
     <Style id="fuel">
         <IconStyle>
             <scale>1.2</scale>
-            <Icon><href>icons/fuel.png</href></Icon>
+            <Icon><href>https://hyperflavoured.github.io/als-poi-map/icons/fuel.png</href></Icon>
         </IconStyle>
     </Style>
 
